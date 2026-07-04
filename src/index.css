@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens — ported verbatim from the MeiMei Academy
+   bundle. Dark is the default; [data-theme="light"] flips the
+   whole system. Palette classes on <html> remap the accent set
+   (--p-* overrides consumed by the tokens below).
+   ============================================================ */
+@layer base {
+  :root {
+    --bg: #0a0f24;
+    --bg-soft: #0d1430;
+    --surface: #101a3e;
+    --panel: rgba(255, 255, 255, 0.035);
+    --panel-hover: rgba(255, 255, 255, 0.06);
+    --line: rgba(255, 255, 255, 0.1);
+    --line-strong: rgba(255, 255, 255, 0.2);
+    --text: #f4f5fb;
+    --muted: #b4bcdc;
+    --muted2: #8b93bc;
+    --muted3: #6b7299;
+    --font-head: var(--p-font-head, "Poppins");
+    --font-serif: var(--p-font-serif, "Playfair Display");
+    --font-body: var(--p-font-body, "Manrope");
+    --heading: var(--p-heading-d, #f4906f);
+    --accent: var(--p-accent, #ec6a4a);
+    --accent-ink: var(--p-accent-ink, #ffffff);
+    --eyebrow-brd: var(--p-eyebrow-d, rgba(236, 106, 74, 0.42));
+    --violet: var(--p-violet-d, #c4b5fd);
+    --violet-bg: var(--p-violet-bg-d, rgba(124, 58, 237, 0.16));
+    --violet-brd: var(--p-violet-brd-d, rgba(167, 139, 250, 0.4));
+    --chip: rgba(255, 255, 255, 0.05);
+    --chip-brd: rgba(255, 255, 255, 0.11);
+    --rail-bg: #080c1c;
+    --img-card-bg: #0a1234;
+    --card-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.8);
+    --hero-bg: #241e46;
+  }
+
+  html[data-theme="light"] {
+    --bg: #f4eee2;
+    --bg-soft: #efe7d6;
+    --surface: #fbf6ec;
+    --panel: rgba(40, 28, 14, 0.04);
+    --panel-hover: rgba(40, 28, 14, 0.07);
+    --line: rgba(40, 28, 14, 0.12);
+    --line-strong: rgba(40, 28, 14, 0.22);
+    --text: #1e1810;
+    --muted: #5a5142;
+    --muted2: #7c7360;
+    --muted3: #948b78;
+    --heading: var(--p-heading-l, #c24e28);
+    --accent: var(--p-accent, #ec6a4a);
+    --accent-ink: var(--p-accent-ink, #ffffff);
+    --eyebrow-brd: var(--p-eyebrow-l, rgba(194, 87, 31, 0.35));
+    --violet: var(--p-violet-l, #7c3aed);
+    --violet-bg: var(--p-violet-bg-l, rgba(124, 58, 237, 0.09));
+    --violet-brd: var(--p-violet-brd-l, rgba(124, 58, 237, 0.28));
+    --chip: rgba(40, 28, 14, 0.05);
+    --chip-brd: rgba(40, 28, 14, 0.12);
+    --rail-bg: #eae0cc;
+    --img-card-bg: #e6dbc7;
+    --card-shadow: 0 30px 60px -36px rgba(90, 60, 20, 0.3);
+    --hero-bg: #c7baea;
+  }
+
+  /* ---- Palettes (map onto the --p-* override slots) ---- */
+  html[data-palette="Sunset"] {
+    --p-accent: #f2994a;
+    --p-accent-ink: #2a1608;
+    --p-heading-d: #f6b36b;
+    --p-heading-l: #b4491e;
+    --p-eyebrow-d: rgba(242, 153, 74, 0.42);
+    --p-eyebrow-l: rgba(180, 73, 30, 0.35);
+    --p-violet-d: #f0a98c;
+    --p-violet-l: #d9663b;
+    --p-violet-bg-d: rgba(217, 102, 59, 0.18);
+    --p-violet-brd-d: rgba(240, 169, 140, 0.42);
+    --p-violet-bg-l: rgba(217, 102, 59, 0.1);
+    --p-violet-brd-l: rgba(217, 102, 59, 0.3);
+  }
+  html[data-palette="Orchid"] {
+    --p-accent: #c9a6f5;
+    --p-accent-ink: #1f0b33;
+    --p-heading-d: #dac0fb;
+    --p-heading-l: #7c3aed;
+    --p-eyebrow-d: rgba(201, 166, 245, 0.42);
+    --p-eyebrow-l: rgba(124, 58, 237, 0.35);
+    --p-violet-d: #c4b5fd;
+    --p-violet-l: #7c3aed;
+    --p-violet-bg-d: rgba(124, 58, 237, 0.18);
+    --p-violet-brd-d: rgba(167, 139, 250, 0.42);
+    --p-violet-bg-l: rgba(124, 58, 237, 0.1);
+    --p-violet-brd-l: rgba(124, 58, 237, 0.3);
+  }
+  html[data-palette="Mint"] {
+    --p-accent: #79e4b6;
+    --p-accent-ink: #06251a;
+    --p-heading-d: #79e4b6;
+    --p-heading-l: #0e8a5f;
+    --p-eyebrow-d: rgba(121, 228, 182, 0.42);
+    --p-eyebrow-l: rgba(14, 138, 95, 0.35);
+    --p-violet-d: #86d9c5;
+    --p-violet-l: #0e8a5f;
+    --p-violet-bg-d: rgba(20, 160, 120, 0.18);
+    --p-violet-brd-d: rgba(134, 217, 197, 0.42);
+    --p-violet-bg-l: rgba(14, 138, 95, 0.1);
+    --p-violet-brd-l: rgba(14, 138, 95, 0.3);
+  }
+  html[data-palette="Rose"] {
+    --p-accent: #f5a8c0;
+    --p-accent-ink: #3a0a1e;
+    --p-heading-d: #f7b4c8;
+    --p-heading-l: #c23a63;
+    --p-eyebrow-d: rgba(245, 168, 192, 0.42);
+    --p-eyebrow-l: rgba(194, 58, 99, 0.35);
+    --p-violet-d: #e8a0c4;
+    --p-violet-l: #c23a63;
+    --p-violet-bg-d: rgba(200, 70, 120, 0.18);
+    --p-violet-brd-d: rgba(232, 160, 196, 0.42);
+    --p-violet-bg-l: rgba(194, 58, 99, 0.1);
+    --p-violet-brd-l: rgba(194, 58, 99, 0.3);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    margin: 0;
+  }
+  body {
+    background: var(--bg);
+    font-family: var(--font-body), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background 0.5s ease;
+  }
+  a {
+    color: inherit;
+  }
+  /* Native select option list can't inherit theme text on dark bg reliably. */
+  option {
+    color: #111;
+  }
+}
+
+@layer utilities {
+  .font-head {
+    font-family: var(--font-head), system-ui, sans-serif;
+  }
+  .font-serif-display {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* ============================================================
+   Structural layout — the responsive rail + content grid,
+   ported from the source so the sidebar collapses to a top bar
+   on tablet and the galleries reflow. Kept as plain CSS (rather
+   than Tailwind responsive utilities) to preserve the exact
+   breakpoints and the sticky-rail behavior.
+   ============================================================ */
+@layer components {
+  .v3shell {
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+  }
+  .v3rail {
+    height: 100vh;
+  }
+  .v3herogrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(28px, 4vw, 64px);
+    align-items: center;
+  }
+  .v3learnrow {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: clamp(18px, 3vw, 44px);
+    align-items: baseline;
+  }
+  .railbrand-sub {
+    display: block;
+  }
+  .railmobilectl {
+    display: none;
+  }
+  .v3gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 1.8vw, 22px);
+  }
+
+  @media (max-width: 980px) {
+    .railmobilectl {
+      display: flex;
+    }
+    .v3gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .v3shell {
+      grid-template-columns: 1fr;
+    }
+    .v3rail {
+      height: auto;
+    }
+    .v3railinner {
+      flex-direction: row !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .v3nav {
+      flex-direction: row !important;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+    }
+    .v3navlabel,
+    .railbrand-sub,
+    .railfoot {
+      display: none !important;
+    }
+    .v3herogrid {
+      grid-template-columns: 1fr;
+    }
+    .v3learnrow {
+      grid-template-columns: auto 1fr;
+      row-gap: 6px;
+    }
+    .v3learnlessons {
+      grid-column: 2;
+    }
+  }
+  @media (max-width: 560px) {
+    .v3nav {
+      display: none;
+    }
+    .v3gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+}
