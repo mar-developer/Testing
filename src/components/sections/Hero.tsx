@@ -59,6 +59,7 @@ export function Hero() {
           >
             I design, build and automate AI-native brand content — lookbooks,
             campaigns and the workflows that ship them, all in one studio.
+            ikim ticnap
           </motion.p>
 
           <motion.div
